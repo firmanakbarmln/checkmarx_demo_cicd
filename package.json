@@ -1,0 +1,13 @@
+{
+  "name": "demo-bank-lite-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Library frontend Demo Bank Lite",
+  "dependencies": {
+    "axios": "0.21.1",
+    "jquery": "3.4.1",
+    "lodash": "4.17.15",
+    "minimist": "1.2.5",
+    "moment": "2.29.1"
+  }
+}

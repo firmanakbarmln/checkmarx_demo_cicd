@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Demo Bank Lite</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="top"><span class="brand">Demo Bank <span>Lite</span></span></header>
+
+  <main>
+    <h1>Menu Layanan</h1>
+    <p id="info" class="info"></p>
+    <p id="pesan" class="info"></p>
+
+    <section>
+      <h2>Cari Nasabah</h2>
+      <div class="row">
+        <form action="/api/nasabah/kota" method="get">
+          <label for="kota">Kota</label>
+          <select id="kota" name="kota">
+            <option>Bandung</option><option>Bogor</option><option>Bekasi</option><option>Cirebon</option>
+          </select>
+          <button type="submit">Cari per Kota</button>
+        </form>
+        <form action="/api/nasabah/cabang" method="get">
+          <label for="cabang">Cabang</label>
+          <select id="cabang" name="cabang">
+            <option>BDG01</option><option>BGR01</option><option>BKS01</option><option>CRB01</option>
+          </select>
+          <button type="submit">Cari per Cabang</button>
+        </form>
+        <form action="/api/nasabah/status" method="get">
+          <label for="status">Status</label>
+          <select id="status" name="status">
+            <option>AKTIF</option><option>DORMANT</option><option>TUTUP</option>
+          </select>
+          <button type="submit">Cari per Status</button>
+        </form>
+      </div>
+    </section>
+
+    <section>
+      <h2>Laporan Nasabah</h2>
+      <form action="/api/laporan/nasabah" method="get" class="row">
+        <label for="urut">Urutkan berdasarkan</label>
+        <select id="urut" name="urut">
+          <option value="nama">Nama</option><option value="kota">Kota</option><option value="saldo">Saldo</option>
+        </select>
+        <button type="submit">Tampilkan Laporan</button>
+      </form>
+    </section>
+
+    <section>
+      <h2>Cek Format Rekening</h2>
+      <form action="/rekening/cek" method="get" class="row">
+        <label for="no">Nomor rekening (10 digit)</label>
+        <input id="no" name="no" inputmode="numeric" placeholder="0012345601" required>
+        <button type="submit">Cek Format</button>
+      </form>
+    </section>
+
+    <section>
+      <h2>Sapaan Nasabah</h2>
+      <form action="/halo" method="get" class="row">
+        <label for="nama">Nama nasabah</label>
+        <input id="nama" name="nama" placeholder="Asep" required>
+        <button type="submit">Tampilkan Sapaan</button>
+      </form>
+    </section>
+
+    <section>
+      <h2>Simulasi Bunga Deposito</h2>
+      <form action="/api/simulasi" method="get" class="row">
+        <label for="pokok">Pokok (Rp)</label>
+        <input id="pokok" name="pokok" inputmode="numeric" value="10000000" required>
+        <label for="bunga">Bunga per tahun (%)</label>
+        <input id="bunga" name="bunga" inputmode="decimal" value="4.5" required>
+        <label for="bulan">Tenor (bulan)</label>
+        <input id="bulan" name="bulan" inputmode="numeric" value="12" required>
+        <button type="submit">Hitung Bunga</button>
+      </form>
+    </section>
+
+    <section>
+      <h2>Diagnosa Jaringan</h2>
+      <div class="row">
+        <form action="/api/tools/ping" method="get">
+          <label for="host">Host</label>
+          <input id="host" name="host" value="127.0.0.1" required>
+          <button type="submit">Ping</button>
+        </form>
+        <form action="/api/tools/nslookup" method="get">
+          <label for="domain">Domain</label>
+          <input id="domain" name="domain" value="localhost" required>
+          <button type="submit">Nslookup</button>
+        </form>
+      </div>
+    </section>
+
+    <section>
+      <h2>Dokumen Nasabah</h2>
+      <ul class="docs">
+        <li>surat_keterangan.txt
+          <a href="/api/dokumen/lihat?file=surat_keterangan.txt">Lihat</a>
+          <a href="/api/dokumen/unduh?file=surat_keterangan.txt">Unduh</a></li>
+        <li>syarat_ketentuan.txt
+          <a href="/api/dokumen/lihat?file=syarat_ketentuan.txt">Lihat</a>
+          <a href="/api/dokumen/unduh?file=syarat_ketentuan.txt">Unduh</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>Aplikasi demo untuk uji pemindaian keamanan. Seluruh data fiktif.</footer>
+  <script src="/app.js"></script>
+</body>
+</html>
