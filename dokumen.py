@@ -1,7 +1,7 @@
 """Unduh dan lihat dokumen nasabah."""
 import os
 
-from flask import Blueprint, request, send_file
+from flask import Blueprint, abort, request, send_file
 
 from config import DOC_DIR
 
@@ -9,8 +9,15 @@ bp = Blueprint("dokumen", __name__)
 
 
 def lokasi_dokumen(nama_file):
-    """Dipakai oleh fitur unduh dan lihat dokumen."""
-    return os.path.join(DOC_DIR, nama_file)
+    """Dipakai oleh fitur unduh dan lihat dokumen.
+
+    Perbaikan (Best Fix Location): path tidak lagi dibentuk dari input. Server mencari
+    dokumen di daftar isi folder dan memakai nama file dari daftar tersebut.
+    """
+    for terdaftar in os.listdir(DOC_DIR):
+        if terdaftar == nama_file:
+            return os.path.join(DOC_DIR, terdaftar)
+    abort(404)
 
 
 @bp.get("/api/dokumen/unduh")
