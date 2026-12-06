@@ -5,31 +5,13 @@ from db import get_conn
 
 bp = Blueprint("nasabah", __name__)
 
-# Nilai yang sah untuk setiap kolom pencarian.
-NILAI_TERDAFTAR = {
-    "kota": ("Bandung", "Bogor", "Bekasi", "Cirebon"),
-    "cabang": ("BDG01", "BGR01", "BKS01", "CRB01"),
-    "status": ("AKTIF", "DORMANT", "TUTUP"),
-}
-
 
 def cari_nasabah(kolom, nilai):
-    """Dipakai oleh semua fitur pencarian nasabah.
-
-    Perbaikan (Best Fix Location): nilai yang masuk ke query diambil dari daftar
-    nilai terdaftar (bukan dari input), lalu dikirim sebagai bind parameter.
-    """
-    nilai_resmi = None
-    for kandidat in NILAI_TERDAFTAR[kolom]:
-        if kandidat == nilai:
-            nilai_resmi = kandidat
-    if nilai_resmi is None:
-        return []
-
+    """Dipakai oleh semua fitur pencarian nasabah."""
     sql = ("SELECT nama, no_rekening, kota, cabang, status, saldo FROM nasabah WHERE "
-           + kolom + " = ?")
+           + kolom + " = '" + nilai + "'")
     with get_conn() as conn:
-        rows = conn.execute(sql, (nilai_resmi,)).fetchall()
+        rows = conn.execute(sql).fetchall()
     return [dict(r) for r in rows]
 
 
