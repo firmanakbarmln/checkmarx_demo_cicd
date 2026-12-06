@@ -1,0 +1,40 @@
+name: Checkmarx One Scan
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checkmarx:
+    name: SAST + SCA
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Scan dengan Checkmarx One
+        env:
+          CX_BASE_URI: ${{ secrets.CX_BASE_URI }}
+          CX_BASE_AUTH_URI: ${{ secrets.CX_BASE_AUTH_URI }}
+          CX_TENANT: ${{ secrets.CX_TENANT }}
+          CX_APIKEY: ${{ secrets.CX_APIKEY }}
+          PROJECT_NAME: ${{ github.event.repository.name }}
+          BRANCH_NAME: ${{ github.head_ref || github.ref_name }}
+        run: |
+          docker run --rm \
+            -v "${GITHUB_WORKSPACE}:/src" -w /src \
+            -e CX_BASE_URI -e CX_BASE_AUTH_URI -e CX_TENANT -e CX_APIKEY \
+            checkmarx/ast-cli:2.3.73 \
+            scan create \
+              --project-name "${PROJECT_NAME}" \
+              --branch "${BRANCH_NAME}" \
+              --source . \
+              --scan-types "sast,sca" \
+              --report-format summaryConsole
