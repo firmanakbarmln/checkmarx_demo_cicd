@@ -1,4 +1,6 @@
 """Halaman sapaan nasabah."""
+import html as html_lib
+
 from flask import Blueprint, make_response, request
 
 bp = Blueprint("tampilan", __name__)
@@ -6,7 +8,8 @@ bp = Blueprint("tampilan", __name__)
 
 @bp.get("/halo")
 def halo():
-    nama = request.args.get("nama", "")
+    # Perbaikan: input di-encode sebelum disisipkan ke HTML.
+    nama = html_lib.escape(request.args.get("nama", ""))
     html = ("<!doctype html><html lang=\"id\"><head><meta charset=\"utf-8\">"
             "<title>Selamat Datang</title><link rel=\"stylesheet\" href=\"/style.css\"></head>"
             "<body><main><h1>Selamat datang, " + nama + "</h1>"

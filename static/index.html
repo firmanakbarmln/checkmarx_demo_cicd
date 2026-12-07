@@ -88,13 +88,19 @@
       <h2>Diagnosa Jaringan</h2>
       <div class="row">
         <form action="/api/tools/ping" method="get">
-          <label for="host">Host</label>
-          <input id="host" name="host" value="127.0.0.1" required>
+          <label for="target-ping">Target</label>
+          <select id="target-ping" name="target">
+            <option value="server-lokal">Server aplikasi (127.0.0.1)</option>
+            <option value="localhost">localhost</option>
+          </select>
           <button type="submit">Ping</button>
         </form>
         <form action="/api/tools/nslookup" method="get">
-          <label for="domain">Domain</label>
-          <input id="domain" name="domain" value="localhost" required>
+          <label for="target-ns">Target</label>
+          <select id="target-ns" name="target">
+            <option value="localhost">localhost</option>
+            <option value="server-lokal">Server aplikasi (127.0.0.1)</option>
+          </select>
           <button type="submit">Nslookup</button>
         </form>
       </div>
