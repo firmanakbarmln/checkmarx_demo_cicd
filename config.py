@@ -4,11 +4,10 @@ import os
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DOC_DIR = os.path.join(BASE_DIR, "data", "dokumen")
 
-# Koneksi ke database core banking (reporting).
-# Perbaikan: kredensial dibaca dari environment variable / secret store.
-CORE_DB_HOST = os.environ.get("CORE_DB_HOST")
-CORE_DB_USER = os.environ.get("CORE_DB_USER")
-CORE_DB_PASSWORD = os.environ.get("CORE_DB_PASSWORD")
+# Koneksi ke database core banking (reporting)
+CORE_DB_HOST = "10.10.30.5"
+CORE_DB_USER = "core_reader"
+CORE_DB_PASSWORD = "C0reB4nk#2026"
 
 # Nama field input pada form login (bukan kredensial)
 PASSWORD_FIELD_NAME = "password"
